@@ -22,6 +22,8 @@ pub fn hostTests(b: *std.Build, host: std.Build.ResolvedTarget, cuda: *std.Build
     const run = b.addRunArtifact(b.addTest(.{ .root_module = fam }));
     const step = b.step("test-inkling2-cuda-host", "Inkling 2's CUDA family host regressions (no GPU work)");
     step.dependOn(&run.step);
+    const kv = b.addRunArtifact(b.addTest(.{ .root_module = fam, .filters = &.{"Inkling 2 CUDA KV"} }));
+    b.step("test-inkling2-cuda-kv-host", "Inkling 2 Mini CUDA FP8 and mixed KV layout contract and its startup refusal, without a GPU").dependOn(&kv.step);
     const graphs = b.addRunArtifact(b.addTest(.{ .root_module = fam, .filters = &.{"Inkling decode graph"} }));
     const graph_step = b.step("test-inkling2-cuda-graphs-host", "Actual Mini round launch/copy order and live-argument graph refresh without a GPU");
     graph_step.dependOn(&graphs.step);
